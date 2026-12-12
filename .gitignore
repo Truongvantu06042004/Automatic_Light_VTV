@@ -1,0 +1,8 @@
+build/
+build_ota_*/
+sdkconfig
+sdkconfig.old
+__pycache__/
+.vscode/
+tests/build-*/
+tests/*.exe

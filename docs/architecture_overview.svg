@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker>
+    <style>
+      .title { font: 700 42px Arial, sans-serif; fill: #111; }
+      .subtitle { font: 500 22px Arial, sans-serif; fill: #333; }
+      .head { font: 700 25px Arial, sans-serif; fill: #111; }
+      .body { font: 500 20px Arial, sans-serif; fill: #222; }
+      .small { font: 500 17px Arial, sans-serif; fill: #333; }
+      .box { fill: #fff; stroke: #111; stroke-width: 3; rx: 20; }
+      .central { fill: #f7f7f7; stroke: #111; stroke-width: 4; rx: 26; }
+      .arrow { fill: none; stroke: #111; stroke-width: 3; marker-end: url(#arrow); }
+      .bi { fill: none; stroke: #111; stroke-width: 3; marker-start: url(#arrow); marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="800" y="68" text-anchor="middle" class="title">SMART LIGHT — SƠ ĐỒ TỔNG QUAN</text>
+  <text x="800" y="102" text-anchor="middle" class="subtitle">Hệ thống đèn thông minh ESP32-C3 kết nối RainMaker</text>
+  <line x1="170" y1="130" x2="1430" y2="130" stroke="#111" stroke-width="2"/>
+
+  <!-- Inputs -->
+  <rect x="70" y="270" width="300" height="260" class="box"/>
+  <text x="220" y="315" text-anchor="middle" class="head">PHẦN CỨNG ĐẦU VÀO</text>
+  <text x="105" y="365" class="body">• Nút Power / Mode</text>
+  <text x="105" y="405" class="body">• Biến trở</text>
+  <text x="105" y="445" class="body">• Cảm biến ánh sáng</text>
+  <text x="105" y="485" class="body">• RTC thời gian thực</text>
+
+  <!-- Core -->
+  <rect x="560" y="205" width="480" height="390" class="central"/>
+  <text x="800" y="258" text-anchor="middle" class="head">ESP32-C3 SMART LIGHT</text>
+  <line x1="610" y1="282" x2="990" y2="282" stroke="#111" stroke-width="2"/>
+  <text x="630" y="335" class="body">• Điều khiển Manual / Auto</text>
+  <text x="630" y="380" class="body">• Bật/tắt, độ sáng và màu đèn</text>
+  <text x="630" y="425" class="body">• Hẹn giờ và lịch hằng ngày</text>
+  <text x="630" y="470" class="body">• Lưu cài đặt và tối ưu năng lượng</text>
+  <text x="630" y="535" class="small">FreeRTOS • Light Sleep • NVS</text>
+
+  <!-- Outputs -->
+  <rect x="1225" y="235" width="285" height="145" class="box"/>
+  <text x="1368" y="280" text-anchor="middle" class="head">ĐẦU RA ĐÈN</text>
+  <text x="1368" y="325" text-anchor="middle" class="body">WS2812 • 24 LED RGB</text>
+  <rect x="1225" y="430" width="285" height="125" class="box"/>
+  <text x="1368" y="475" text-anchor="middle" class="head">HIỂN THỊ</text>
+  <text x="1368" y="515" text-anchor="middle" class="body">OLED: giờ và trạng thái</text>
+
+  <path d="M370 400 H560" class="arrow"/>
+  <path d="M1040 305 H1225" class="arrow"/>
+  <path d="M1040 495 H1225" class="arrow"/>
+
+  <!-- Cloud -->
+  <rect x="125" y="665" width="310" height="135" class="box"/>
+  <text x="280" y="710" text-anchor="middle" class="head">TVT RAINMAKER APP</text>
+  <text x="280" y="752" text-anchor="middle" class="body">Điều khiển và cài lịch</text>
+  <rect x="645" y="665" width="310" height="135" class="box"/>
+  <text x="800" y="710" text-anchor="middle" class="head">RAINMAKER CLOUD</text>
+  <text x="800" y="752" text-anchor="middle" class="body">OTA • Google Home • Gemini</text>
+  <rect x="1165" y="665" width="310" height="135" class="box"/>
+  <text x="1320" y="710" text-anchor="middle" class="head">ESP INSIGHTS</text>
+  <text x="1320" y="752" text-anchor="middle" class="body">Trạng thái và metrics</text>
+  <text x="1320" y="780" text-anchor="middle" class="small">Cập nhật mỗi 5 giây</text>
+
+  <path d="M435 732 H645" class="bi"/>
+  <path d="M800 665 V595" class="bi"/>
+  <path d="M955 732 H1165" class="arrow"/>
+  <text x="825" y="635" class="small">Điều khiển • OTA • trạng thái</text>
+  <text x="995" y="715" class="small">Telemetry</text>
+
+  <text x="800" y="855" text-anchor="middle" class="small">Luồng chính: cảm biến/nút bấm hoặc cloud → ESP32-C3 → đèn, OLED và dữ liệu giám sát.</text>
+</svg>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Compact UML Use-Case Diagram: all lighting inputs include the shared LED-state application. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">UML Use Case - Smart Light ESP32-C3</title>
+  <desc id="desc">Manual brightness, automatic brightness, direct control and scheduling each include applying the light state, which drives the WS2812 LED strip.</desc>
+  <style>
+    .title { font-family: Arial, sans-serif; font-size: 30px; font-weight: 700; fill: #111; }
+    .subtitle { font-family: Arial, sans-serif; font-size: 16px; fill: #333; }
+    .heading { font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #111; }
+    .label { font-family: Arial, sans-serif; font-size: 16px; fill: #111; }
+    .small { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .boundary, .usecase { fill: #fff; stroke: #111; }
+    .boundary { stroke-width: 2.2; }
+    .usecase { stroke-width: 1.9; }
+    .line { fill: none; stroke: #111; stroke-width: 1.7; }
+    .relation { fill: none; stroke: #111; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .actor { fill: none; stroke: #111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M11 1 L1 6 L11 11" fill="none" stroke="#111" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#fff"/>
+  <text x="800" y="52" text-anchor="middle" class="title">SMART LIGHT — UML USE CASE</text>
+  <text x="800" y="79" text-anchor="middle" class="subtitle">Các chức năng chính và quan hệ tác động đến dải LED</text>
+
+  <text x="190" y="122" text-anchor="middle" class="heading">PRIMARY ACTORS</text>
+  <text x="190" y="144" text-anchor="middle" class="small">Khởi tạo yêu cầu / sự kiện</text>
+  <text x="1410" y="122" text-anchor="middle" class="heading">SECONDARY ACTORS</text>
+  <text x="1410" y="144" text-anchor="middle" class="small">Hỗ trợ hoặc nhận kết quả</text>
+
+  <rect x="400" y="120" width="820" height="870" rx="4" class="boundary"/>
+  <text x="422" y="151" class="heading">HỆ THỐNG SMART LIGHT (ESP32-C3)</text>
+
+  <!-- Input / user-goal use cases -->
+  <ellipse cx="620" cy="220" rx="145" ry="42" class="usecase"/>
+  <text x="620" y="215" text-anchor="middle" class="label">Điều khiển đèn trực tiếp</text>
+  <text x="620" y="236" text-anchor="middle" class="small">Power / Brightness / Hue / Saturation</text>
+
+  <ellipse cx="1000" cy="220" rx="145" ry="42" class="usecase"/>
+  <text x="1000" y="215" text-anchor="middle" class="label">Cài lịch &amp; countdown</text>
+  <text x="1000" y="236" text-anchor="middle" class="small">bật/tắt theo thời gian</text>
+
+  <ellipse cx="620" cy="410" rx="145" ry="42" class="usecase"/>
+  <text x="620" y="405" text-anchor="middle" class="label">Điều chỉnh sáng Manual</text>
+  <text x="620" y="426" text-anchor="middle" class="small">người dùng xoay biến trở</text>
+
+  <ellipse cx="620" cy="570" rx="145" ry="42" class="usecase"/>
+  <text x="620" y="565" text-anchor="middle" class="label">Điều chỉnh sáng Auto</text>
+  <text x="620" y="586" text-anchor="middle" class="small">theo ánh sáng môi trường</text>
+
+  <!-- Shared mandatory result of every lighting change -->
+  <ellipse cx="1000" cy="500" rx="145" ry="42" class="usecase"/>
+  <text x="1000" y="495" text-anchor="middle" class="label">Áp dụng trạng thái đèn</text>
+  <text x="1000" y="516" text-anchor="middle" class="small">Power / Brightness / Màu → WS2812</text>
+
+  <ellipse cx="620" cy="720" rx="145" ry="42" class="usecase"/>
+  <text x="620" y="715" text-anchor="middle" class="label">Provision &amp; đồng bộ cloud</text>
+  <text x="620" y="736" text-anchor="middle" class="small">BLE / Wi-Fi / RainMaker</text>
+
+  <ellipse cx="1000" cy="720" rx="145" ry="35" class="usecase"/>
+  <text x="1000" y="726" text-anchor="middle" class="label">Cấu hình Wi-Fi</text>
+
+  <ellipse cx="620" cy="850" rx="145" ry="42" class="usecase"/>
+  <text x="620" y="845" text-anchor="middle" class="label">Cập nhật firmware OTA</text>
+  <text x="620" y="866" text-anchor="middle" class="small">tải và xác nhận firmware mới</text>
+
+  <ellipse cx="620" cy="940" rx="145" ry="30" class="usecase"/>
+  <text x="620" y="946" text-anchor="middle" class="label">Rollback firmware</text>
+
+  <!-- Mandatory relations: all lighting paths end by applying the LED state. -->
+  <path d="M765 220H810V465H865" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="821" y="338" class="small">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M765 410H825V480H866" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="829" y="454" class="small">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M765 570H825V520H866" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="829" y="552" class="small">&lt;&lt;include&gt;&gt;</text>
+
+  <path d="M1000 262V458" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="1014" y="362" class="small">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Provision depends on Wi-Fi; rollback conditionally extends OTA. -->
+  <path d="M765 720H855" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="777" y="695" class="small">&lt;&lt;include&gt;&gt; Wi-Fi</text>
+
+  <path d="M620 910V895" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="780" y="908" class="small">&lt;&lt;extend&gt;&gt; [firmware mới lỗi]</text>
+
+  <!-- Primary actors. TVT App is repeated for readability, but denotes the same application. -->
+  <g transform="translate(155 145)" class="actor">
+    <circle cx="35" cy="16" r="13"/>
+    <path d="M35 29v42M10 45h50M35 71L12 105M35 71l23 34M64 18c16 7 16 25 0 32"/>
+  </g>
+  <text x="190" y="270" text-anchor="middle" class="label">Người dùng</text>
+  <text x="190" y="291" text-anchor="middle" class="small">nút / Google Home / Gemini</text>
+  <path d="M230 220H475" class="line"/>
+
+  <g transform="translate(165 285)" class="actor">
+    <rect x="12" y="0" width="46" height="82" rx="7"/>
+    <circle cx="35" cy="67" r="3"/>
+    <path d="M20 13h30M20 22h30"/>
+  </g>
+  <text x="200" y="392" text-anchor="middle" class="label">TVT App</text>
+  <text x="200" y="413" text-anchor="middle" class="small">cài lịch</text>
+  <path d="M230 325L855 220" class="line"/>
+
+  <g transform="translate(155 405)" class="actor">
+    <circle cx="35" cy="35" r="24"/>
+    <path d="M35 35L51 20M35 7v8M63 35h-8M35 63v-8M7 35h8"/>
+  </g>
+  <text x="190" y="495" text-anchor="middle" class="label">Biến trở</text>
+  <text x="190" y="516" text-anchor="middle" class="small">&lt;&lt;device&gt;&gt; · ADC Manual</text>
+  <path d="M230 440H450L485 420" class="line"/>
+
+  <g transform="translate(155 535)" class="actor">
+    <circle cx="35" cy="35" r="15"/>
+    <path d="M35 3v13M35 54v13M3 35h13M54 35h13M12 12l9 9M49 49l9 9M58 12l-9 9M21 49l-9 9"/>
+  </g>
+  <text x="190" y="635" text-anchor="middle" class="label">Cảm biến LDR</text>
+  <text x="190" y="656" text-anchor="middle" class="small">&lt;&lt;device&gt;&gt; · ADC Auto</text>
+  <path d="M230 570H475" class="line"/>
+
+  <!-- Same TVT App actor, repeated so its Provision association remains unambiguous. -->
+  <g transform="translate(165 680)" class="actor">
+    <rect x="12" y="0" width="46" height="82" rx="7"/>
+    <circle cx="35" cy="67" r="3"/>
+    <path d="M20 13h30M20 22h30"/>
+  </g>
+  <text x="200" y="787" text-anchor="middle" class="label">TVT App</text>
+  <text x="200" y="808" text-anchor="middle" class="small">provision (cùng ứng dụng)</text>
+  <path d="M230 720H475" class="line"/>
+
+  <g transform="translate(150 798)" class="actor">
+    <path d="M12 52h54c15 0 21-18 8-27c-4-14-23-17-32-5C30 8 9 17 12 34C2 38 3 52 12 52z"/>
+  </g>
+  <text x="190" y="890" text-anchor="middle" class="label">RainMaker Cloud</text>
+  <text x="190" y="911" text-anchor="middle" class="small">khởi tạo job OTA</text>
+  <path d="M230 850H475" class="line"/>
+
+  <!-- Secondary actors -->
+  <g transform="translate(1370 465)" class="actor">
+    <rect x="0" y="8" width="96" height="48" rx="5"/>
+    <circle cx="18" cy="32" r="7"/><circle cx="40" cy="32" r="7"/><circle cx="62" cy="32" r="7"/><circle cx="84" cy="32" r="7"/>
+  </g>
+  <text x="1418" y="550" text-anchor="middle" class="label">Dải LED WS2812</text>
+  <text x="1418" y="571" text-anchor="middle" class="small">nhận trạng thái đèn</text>
+  <path d="M1145 500H1370" class="line"/>
+
+  <g transform="translate(1378 185)" class="actor">
+    <circle cx="40" cy="38" r="30"/>
+    <path d="M40 20v20l15 9M19 4v12M61 4v12"/>
+  </g>
+  <text x="1418" y="285" text-anchor="middle" class="label">RTC DS3231</text>
+  <text x="1418" y="306" text-anchor="middle" class="small">cung cấp thời gian</text>
+  <path d="M1145 220H1378" class="line"/>
+
+  <text x="800" y="1035" text-anchor="middle" class="small">Nét liền: association · &lt;&lt;include&gt;&gt;: bước bắt buộc · &lt;&lt;extend&gt;&gt;: xử lý có điều kiện.</text>
+</svg>

@@ -1,0 +1,68 @@
+menu "Smart Light"
+config SL_LED_GPIO
+    int "WS2812 data GPIO"
+    default 8
+    range 0 21
+config SL_LED_COUNT
+    int "Number of WS2812 LEDs"
+    default 24
+    range 1 300
+config SL_MAX_BRIGHTNESS
+    int "Physical brightness cap (percent of full LED output)"
+    default 30
+    range 1 100
+config SL_POWER_GPIO
+    int "POWER button GPIO (active low)"
+    default 10
+    range 0 21
+config SL_MODE_GPIO
+    int "MODE button GPIO (active low, default BOOT)"
+    default 9
+    range 0 21
+config SL_POT_ADC
+    int "Potentiometer ADC1 channel (GPIO0..4)"
+    default 1
+    range 0 4
+config SL_LDR_ADC
+    int "LDR AO ADC1 channel (GPIO0..4), DO unused"
+    default 0
+    range 0 4
+config SL_LDR_DARK_RAW
+    int "LDR raw ADC reading in darkness (calibrate)"
+    default 3500
+    range 0 4095
+config SL_LDR_BRIGHT_RAW
+    int "LDR raw ADC reading in bright environment (calibrate)"
+    default 500
+    range 0 4095
+config SL_AUTO_FALLBACK
+    int "Auto fallback brightness when sensor is unavailable"
+    default 50
+    range 0 100
+config SL_I2C_SDA
+    int "Shared I2C SDA GPIO"
+    default 3
+    range 0 21
+config SL_I2C_SCL
+    int "Shared I2C SCL GPIO"
+    default 4
+    range 0 21
+config SL_RTC_ENABLED
+    bool "Enable DS3231 RTC (optional hardware)"
+    default y
+config SL_OLED_ENABLED
+    bool "Enable SSD1306 128x64 OLED"
+    default y
+config SL_OLED_ADDR
+    hex "OLED I2C address"
+    default 0x3c
+    range 0x3c 0x3d
+config SL_CLOUD_REPORT_SECONDS
+    int "Minimum interval between RainMaker state reports (seconds)"
+    default 5
+    range 5 60
+config SL_DIAG_REPORT_SECONDS
+    int "Interval between custom Insights variable samples (seconds)"
+    default 5
+    range 5 300
+endmenu

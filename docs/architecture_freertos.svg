@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#183b56"/></marker>
+    <style>
+      .title{font:700 38px Arial,sans-serif;fill:#101820}.subtitle{font:500 22px Arial,sans-serif;fill:#3a4b57}
+      .box{fill:#fff;stroke:#183b56;stroke-width:3;rx:18}.cloud{fill:#eef8ff;stroke:#1684b8;stroke-width:3;rx:18}.state{fill:#fff8db;stroke:#b98400;stroke-width:3;rx:22}
+      .head{font:700 21px Arial,sans-serif;fill:#102d42}.body{font:500 17px Arial,sans-serif;fill:#263d4d}.small{font:500 15px Arial,sans-serif;fill:#3a4b57}.tiny{font:500 14px Arial,sans-serif;fill:#3a4b57}
+      .line{fill:none;stroke:#183b56;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#5b7180;stroke-width:2.5;stroke-dasharray:9 8;marker-end:url(#arrow)}
+      .group{fill:#f6fbfe;stroke:#bdd6e3;stroke-width:2;stroke-dasharray:7 5;rx:22}
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="62" text-anchor="middle" class="title">SMART LIGHT — KIẾN TRÚC FREERTOS</text>
+  <text x="960" y="94" text-anchor="middle" class="subtitle">Luồng sự kiện, điều khiển và chia sẻ trạng thái — khớp với smart_light_project</text>
+  <line x1="130" y1="120" x2="1790" y2="120" stroke="#b7c7d1" stroke-width="2"/>
+
+  <!-- Local input path -->
+  <rect x="45" y="220" width="190" height="130" class="box"/>
+  <text x="140" y="254" text-anchor="middle" class="head">Phần cứng vào</text>
+  <text x="62" y="285" class="body">GPIO10: POWER</text><text x="62" y="311" class="body">GPIO9: MODE / BOOT</text><text x="62" y="337" class="body">Nút kéo xuống GND</text>
+  <rect x="300" y="238" width="170" height="94" class="box"/>
+  <text x="385" y="271" text-anchor="middle" class="head">GPIO ISR</text><text x="385" y="299" text-anchor="middle" class="body">gửi mã chân GPIO</text>
+  <rect x="525" y="238" width="190" height="94" class="box"/>
+  <text x="620" y="271" text-anchor="middle" class="head">button_events</text><text x="620" y="299" text-anchor="middle" class="body">Queue 8 phần tử</text>
+  <path d="M235 285 H300" class="line"/><path d="M470 285 H525" class="line"/>
+
+  <rect x="300" y="425" width="170" height="105" class="box"/>
+  <text x="385" y="456" text-anchor="middle" class="head">Biến trở</text><text x="385" y="484" text-anchor="middle" class="body">ADC GPIO1</text><text x="385" y="510" text-anchor="middle" class="small">mỗi 250 ms (Manual)</text>
+  <rect x="525" y="425" width="190" height="105" class="box"/>
+  <text x="620" y="456" text-anchor="middle" class="head">Cảm biến LDR</text><text x="620" y="484" text-anchor="middle" class="body">ADC GPIO0</text><text x="620" y="510" text-anchor="middle" class="small">mỗi 500 ms (Auto)</text>
+  <rect x="785" y="190" width="280" height="190" class="box"/>
+  <text x="925" y="224" text-anchor="middle" class="head">input_task — ưu tiên 4</text>
+  <text x="805" y="258" class="body">• Chống dội nút: 30 ms</text><text x="805" y="287" class="body">• GPIO10: bật / tắt đèn</text><text x="805" y="316" class="body">• GPIO9: đổi Manual / Auto</text><text x="805" y="345" class="body">• Đọc ADC theo mode hiện tại</text>
+  <path d="M715 285 H785" class="line"/><path d="M385 425 V382 H850" class="line"/><path d="M620 425 V382 H985" class="line"/>
+
+  <rect x="1125" y="238" width="185" height="94" class="box"/>
+  <text x="1217" y="271" text-anchor="middle" class="head">control_queue</text><text x="1217" y="299" text-anchor="middle" class="body">Queue 32 sự kiện</text>
+  <path d="M1065 285 H1125" class="line"/>
+  <rect x="1370" y="185" width="305" height="200" class="state"/>
+  <text x="1522" y="220" text-anchor="middle" class="head">light_control — ưu tiên 5</text>
+  <text x="1395" y="253" class="body">Nguồn ghi duy nhất của trạng thái</text><text x="1395" y="282" class="body">Manual / Auto, Power, timer, lịch</text><text x="1395" y="311" class="body">Tạo độ sáng đầu ra, màu và bão hoà</text><text x="1395" y="340" class="body">Lưu NVS khi có thay đổi phù hợp</text>
+  <path d="M1310 285 H1370" class="line"/>
+  <rect x="1730" y="215" width="145" height="65" class="box"/><text x="1802" y="242" text-anchor="middle" class="head">WS2812 / RMT</text><text x="1802" y="266" text-anchor="middle" class="small">GPIO8, 24 LED</text>
+  <rect x="1730" y="305" width="145" height="55" class="box"/><text x="1802" y="339" text-anchor="middle" class="head">NVS</text>
+  <path d="M1675 245 H1730" class="line"/><path d="M1675 330 H1730" class="line"/>
+
+  <!-- Remote / cloud path -->
+  <rect x="60" y="650" width="255" height="105" class="cloud"/>
+  <text x="188" y="684" text-anchor="middle" class="head">RainMaker / TVT app</text><text x="80" y="713" class="body">Callback cloud giải mã lệnh</text><text x="80" y="739" class="body">rồi app_post() vào control_queue</text>
+  <path d="M315 703 H1125" class="line"/>
+
+  <rect x="610" y="625" width="305" height="145" class="box"/>
+  <text x="762" y="659" text-anchor="middle" class="head">cloud_bridge — ưu tiên 2</text>
+  <text x="635" y="691" class="body">Đọc app_snapshot() có mutex</text><text x="635" y="720" class="body">Báo đổi trạng thái: tối thiểu 1 s</text><text x="635" y="747" class="body">Nếu không đổi: tối đa mỗi 5 s</text>
+  <rect x="980" y="650" width="225" height="105" class="cloud"/>
+  <text x="1092" y="684" text-anchor="middle" class="head">RainMaker Cloud</text><text x="1092" y="713" text-anchor="middle" class="body">App / Google Home</text><text x="1092" y="739" text-anchor="middle" class="small">OTA, lịch, điều khiển</text>
+  <rect x="1260" y="650" width="225" height="105" class="cloud"/>
+  <text x="1372" y="684" text-anchor="middle" class="head">ESP Insights</text><text x="1372" y="713" text-anchor="middle" class="body">Variables + metrics</text><text x="1372" y="739" text-anchor="middle" class="small">mẫu mỗi 60 s</text>
+  <path d="M915 705 H980" class="line"/><path d="M915 735 H1260" class="line"/>
+  <path d="M1522 385 V568 H762 V625" class="dash"/>
+  <text x="1080" y="555" class="tiny">snapshot an toàn bằng mutex</text>
+
+  <!-- auxiliary tasks -->
+  <rect x="70" y="875" width="270" height="120" class="box"/>
+  <text x="205" y="909" text-anchor="middle" class="head">provision — ưu tiên 3</text><text x="92" y="938" class="body">Khởi động BLE / Wi‑Fi provisioning</text><text x="92" y="965" class="small">Task một lần rồi tự kết thúc</text>
+  <rect x="520" y="875" width="260" height="120" class="box"/>
+  <text x="650" y="909" text-anchor="middle" class="head">display — ưu tiên 2</text><text x="544" y="938" class="body">Đọc snapshot, cập nhật OLED</text><text x="544" y="965" class="small">I²C SDA GPIO3 / SCL GPIO4</text>
+  <rect x="960" y="875" width="300" height="120" class="box"/>
+  <text x="1110" y="909" text-anchor="middle" class="head">pm_monitor — ưu tiên 1</text><text x="983" y="938" class="body">Thống kê automatic light sleep</text><text x="983" y="965" class="small">In log mỗi 10 giây; CPU 40–160 MHz</text>
+  <path d="M1522 385 V820 H650 V875" class="dash"/><path d="M1522 385 V815 H1110 V875" class="dash"/>
+  <text x="1320" y="805" class="tiny">chỉ đọc snapshot; không sửa trạng thái</text>
+
+  <line x1="80" y1="1030" x2="145" y2="1030" class="line"/><text x="160" y="1036" class="small">Lệnh / sự kiện</text>
+  <line x1="420" y1="1030" x2="485" y2="1030" class="dash"/><text x="500" y="1036" class="small">Đọc snapshot (mutex)</text>
+  <text x="1180" y="1036" class="small">Ghi chú: chỉ light_control sửa Model / trạng thái chung.</text>
+</svg>
